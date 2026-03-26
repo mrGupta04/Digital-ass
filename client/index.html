@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Golf Charity Subscription Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <header class="hero">
+      <p class="eyebrow">Digital Heroes Assignment Build</p>
+      <h1>Golf Skill. Monthly Rewards. Charity Impact.</h1>
+      <p class="sub">
+        A full-stack MVP covering subscriptions, Stableford score tracking, monthly draw simulation,
+        winner verification, and admin controls.
+      </p>
+      <button class="btn-primary" id="cta-scroll">Start Subscription Flow</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel" id="public-panel">
+        <div class="panel-head">
+          <h2>Charity Impact</h2>
+          <span class="hint" id="impact-pill">Loading impact...</span>
+        </div>
+        <div id="impact-cards" class="cards"></div>
+
+        <div class="grid-2">
+          <form id="charity-search-form">
+            <h3>Find a Charity</h3>
+            <input name="q" placeholder="Search by name or keyword" />
+            <input name="location" placeholder="Filter by location" />
+            <label class="check-row">
+              <input type="checkbox" name="featured" />
+              <span>Featured only</span>
+            </label>
+            <button class="btn-primary" type="submit">Search Charities</button>
+          </form>
+
+          <form id="public-donation-form">
+            <h3>Donate Without Subscribing</h3>
+            <select name="charityId" id="public-donation-charity"></select>
+            <input type="number" name="amount" min="1" step="0.01" placeholder="Donation amount" required />
+            <input type="email" name="email" placeholder="Email (optional)" />
+            <button class="btn-primary" type="submit">Contribute</button>
+          </form>
+        </div>
+
+        <ul id="charity-list" class="list"></ul>
+        <pre id="charity-profile-box" class="code"></pre>
+      </section>
+
+      <section class="panel" id="auth-panel">
+        <h2>Auth</h2>
+        <p class="hint">Admin demo credentials: admin@golfcharity.local / admin123</p>
+        <div class="grid-2">
+          <form id="signup-form">
+            <h3>Create Account</h3>
+            <input name="name" placeholder="Name" required />
+            <input name="email" type="email" placeholder="Email" required />
+            <input name="password" type="password" placeholder="Password" required />
+            <select name="plan">
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+            <select name="charityId" id="signup-charity"></select>
+            <input name="charityPercent" type="number" min="10" value="10" placeholder="Charity %" required />
+            <button class="btn-primary" type="submit">Sign Up</button>
+          </form>
+
+          <form id="login-form">
+            <h3>Login</h3>
+            <input name="email" type="email" placeholder="Email" required />
+            <input name="password" type="password" placeholder="Password" required />
+            <button class="btn-primary" type="submit">Login</button>
+          </form>
+        </div>
+        <p id="auth-status" class="status"></p>
+      </section>
+
+      <section class="panel hidden" id="dashboard-panel">
+        <div class="panel-head">
+          <h2>User Dashboard</h2>
+          <button class="btn-outline" id="logout-btn">Logout</button>
+        </div>
+        <div id="dashboard-cards" class="cards"></div>
+        <div class="inline-actions">
+          <button class="btn-primary" id="checkout-btn" type="button">Activate / Upgrade Subscription</button>
+          <button class="btn-outline" id="renew-btn" type="button">Renew Now</button>
+          <button class="btn-outline" id="cancel-btn" type="button">Cancel Subscription</button>
+        </div>
+
+        <div class="grid-2">
+          <form id="score-form">
+            <h3>Add Stableford Score</h3>
+            <input type="number" name="score" min="1" max="45" placeholder="Score (1-45)" required />
+            <input type="date" name="date" required />
+            <button class="btn-primary" type="submit">Save Score</button>
+          </form>
+
+          <form id="charity-form">
+            <h3>Update Charity Split</h3>
+            <select name="charityId" id="charity-select"></select>
+            <input type="number" name="charityPercent" min="10" value="10" required />
+            <button class="btn-primary" type="submit">Update Charity</button>
+          </form>
+        </div>
+
+        <div class="grid-2">
+          <form id="donation-form">
+            <h3>Independent Donation</h3>
+            <select name="charityId" id="donation-charity"></select>
+            <input type="number" name="amount" min="1" step="0.01" placeholder="Amount" required />
+            <button class="btn-primary" type="submit">Donate</button>
+          </form>
+
+          <form id="proof-form">
+            <h3>Upload Winner Proof</h3>
+            <input name="drawId" placeholder="Draw ID" required />
+            <input name="screenshotUrl" type="url" placeholder="Screenshot URL" required />
+            <button class="btn-primary" type="submit">Submit Proof</button>
+          </form>
+        </div>
+
+        <h3>Latest 5 Scores</h3>
+        <ul id="score-list" class="list"></ul>
+
+        <h3>My Payouts</h3>
+        <ul id="payout-list" class="list"></ul>
+      </section>
+
+      <section class="panel hidden" id="admin-panel">
+        <h2>Admin Dashboard</h2>
+        <div class="grid-2">
+          <form id="draw-form">
+            <h3>Run Draw</h3>
+            <input type="month" name="month" required />
+            <select name="mode">
+              <option value="random">Random</option>
+              <option value="algorithm">Algorithmic</option>
+            </select>
+            <div class="inline-actions">
+              <button class="btn-outline" name="action" value="simulate" type="submit">Simulate</button>
+              <button class="btn-primary" name="action" value="publish" type="submit">Publish</button>
+            </div>
+          </form>
+
+          <div>
+            <h3>Platform Reports</h3>
+            <pre id="report-box" class="code"></pre>
+          </div>
+        </div>
+
+        <h3>Winner Proof Queue</h3>
+        <ul id="proof-list" class="list"></ul>
+
+        <h3>Payout Queue</h3>
+        <ul id="payout-admin-list" class="list"></ul>
+
+        <h3>User Management</h3>
+        <ul id="admin-user-list" class="list"></ul>
+
+        <h3>Charity Management</h3>
+        <form id="admin-charity-form">
+          <input name="name" placeholder="Charity name" required />
+          <input name="description" placeholder="Description" required />
+          <input name="location" placeholder="Location" />
+          <input name="imageUrl" placeholder="Image URL" />
+          <label class="check-row">
+            <input type="checkbox" name="featured" />
+            <span>Featured</span>
+          </label>
+          <button class="btn-primary" type="submit">Add Charity</button>
+        </form>
+        <ul id="admin-charity-list" class="list"></ul>
+
+        <h3>Latest Draw Result</h3>
+        <pre id="draw-box" class="code"></pre>
+      </section>
+    </main>
+
+    <script type="module" src="/assets/js/main.js"></script>
+  </body>
+</html>

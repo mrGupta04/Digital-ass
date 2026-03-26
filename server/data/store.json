@@ -1,0 +1,121 @@
+{
+  "users": [
+    {
+      "id": "BjhvInzrOFcIzpkkxjKcY",
+      "name": "Platform Admin",
+      "email": "admin@golfcharity.local",
+      "passwordHash": "$2b$10$GGM8ETpahdCxDrNlj1AHhe6kYtoamYnnx3N214LoPalYYbyYl3F3W",
+      "role": "admin",
+      "subscription": null,
+      "createdAt": "2026-03-26T15:42:12.302Z"
+    },
+    {
+      "id": "TaSf-16HW1kpJYpk57GLj",
+      "name": "Test User",
+      "email": "test1@example.com",
+      "passwordHash": "$2b$10$9jYlYXXcWFkpJlPImu43FuGgfV3aJlA3pPATCTTQHncNxboAO0VJq",
+      "role": "subscriber",
+      "subscription": {
+        "plan": "monthly",
+        "status": "active",
+        "charityId": "ODjrkYAuQKoXWYp_xJEsH",
+        "charityPercent": 10,
+        "renewalDate": "2026-04-26T15:43:43.085Z"
+      },
+      "createdAt": "2026-03-26T15:43:43.085Z"
+    },
+    {
+      "id": "jxq53F-whD6RvzW7xcGp4",
+      "name": "Flow User",
+      "email": "user1774541030@example.com",
+      "passwordHash": "$2b$10$n9dhKOLMU7T91LbNsp1JruHP5LHZF/nlcjsXATfyDeWT4WTRuJEU.",
+      "role": "subscriber",
+      "subscription": {
+        "plan": "monthly",
+        "status": "active",
+        "charityId": "ODjrkYAuQKoXWYp_xJEsH",
+        "charityPercent": 10,
+        "renewalDate": "2026-04-26T16:03:50.463Z"
+      },
+      "createdAt": "2026-03-26T16:03:50.442Z"
+    }
+  ],
+  "scores": [
+    {
+      "id": "auiFnj21S9rdOxUnJ4LYD",
+      "userId": "TaSf-16HW1kpJYpk57GLj",
+      "score": 32,
+      "date": "2026-03-20",
+      "createdAt": "2026-03-26T15:43:43.110Z"
+    },
+    {
+      "id": "FDHiUgJgkpKW7W4TYk2B8",
+      "userId": "jxq53F-whD6RvzW7xcGp4",
+      "score": 30,
+      "date": "2026-03-21",
+      "createdAt": "2026-03-26T16:03:50.469Z"
+    }
+  ],
+  "charities": [
+    {
+      "id": "ODjrkYAuQKoXWYp_xJEsH",
+      "name": "Junior Golf Access Fund",
+      "description": "Brings golf coaching and kit access to low-income students.",
+      "location": "London",
+      "featured": true,
+      "imageUrl": "https://images.unsplash.com/photo-1461896836934-ffe607ba8211"
+    },
+    {
+      "id": "d4xYZFWW6jpB-n3n2TAfn",
+      "name": "Green Recovery Trust",
+      "description": "Supports local environmental restoration and community events.",
+      "location": "Manchester",
+      "featured": false,
+      "imageUrl": "https://images.unsplash.com/photo-1473448912268-2022ce9509d8"
+    },
+    {
+      "id": "EF-vJ92ximCzvcWcDH2td",
+      "name": "Golf For Veterans",
+      "description": "Sports-led rehab and wellbeing support for military veterans.",
+      "location": "Birmingham",
+      "featured": false,
+      "imageUrl": "https://images.unsplash.com/photo-1535131749006-b7f58c99034b"
+    }
+  ],
+  "draws": [],
+  "proofs": [],
+  "contributions": [
+    {
+      "id": "dLnRktLsp-QaJRC_sK4nE",
+      "userId": "TaSf-16HW1kpJYpk57GLj",
+      "amount": 49,
+      "charityAmount": 4.9,
+      "prizePoolAmount": 14.7,
+      "charityId": "ODjrkYAuQKoXWYp_xJEsH",
+      "month": "2026-03",
+      "createdAt": "2026-03-26T15:43:43.085Z"
+    },
+    {
+      "id": "pT6Z-H5CZ66hxptkXtnS8",
+      "userId": "jxq53F-whD6RvzW7xcGp4",
+      "amount": 49,
+      "charityAmount": 4.9,
+      "prizePoolAmount": 14.7,
+      "charityId": "ODjrkYAuQKoXWYp_xJEsH",
+      "month": "2026-03",
+      "createdAt": "2026-03-26T16:03:50.443Z"
+    },
+    {
+      "id": "xK1MHw3EMzVdM87s2D1Pv",
+      "userId": "jxq53F-whD6RvzW7xcGp4",
+      "amount": 49,
+      "charityAmount": 4.9,
+      "prizePoolAmount": 14.7,
+      "charityId": "ODjrkYAuQKoXWYp_xJEsH",
+      "month": "2026-03",
+      "createdAt": "2026-03-26T16:03:50.463Z"
+    }
+  ],
+  "donations": [],
+  "rollover5": 0
+}
